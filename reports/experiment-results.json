@@ -1,0 +1,95 @@
+{
+  "matrix": [
+    "一次配置切换期间需要并存的监听套接字数（旧代未关闭 + 新代全部绑定）:",
+    "  old\\new           dualstack(1)        split(2)",
+    "  dualstack(1)                 2               3",
+    "  split(2)                     3               4",
+    "",
+    "  典型 dualstack <-> split 切换峰值 = 1 + 2 = 3 个监听套接字;",
+    "  split -> split 同端口重建峰值 = 2 + 2 = 4; dual -> dual = 1 + 1 = 2。"
+  ],
+  "switches": [
+    {
+      "old": "dualstack",
+      "new": "split",
+      "ok": true,
+      "declared_peak": 3,
+      "proc_peak_rows": 3,
+      "rows_after": 2,
+      "new_generation": 2,
+      "window_probes": 4,
+      "consistent": true
+    },
+    {
+      "old": "split",
+      "new": "dualstack",
+      "ok": true,
+      "declared_peak": 3,
+      "proc_peak_rows": 3,
+      "rows_after": 1,
+      "new_generation": 3,
+      "window_probes": 4,
+      "consistent": true
+    },
+    {
+      "old": "dualstack",
+      "new": "split",
+      "ok": true,
+      "declared_peak": 3,
+      "proc_peak_rows": 3,
+      "rows_after": 2,
+      "new_generation": 4,
+      "window_probes": 4,
+      "consistent": true
+    },
+    {
+      "old": "split",
+      "new": "split",
+      "ok": true,
+      "declared_peak": 4,
+      "proc_peak_rows": 4,
+      "rows_after": 2,
+      "new_generation": 5,
+      "window_probes": 4,
+      "consistent": true
+    }
+  ],
+  "fleet": {
+    "clients": 12,
+    "pings": 480,
+    "affinity_mismatches": 0,
+    "worker_errors": 0
+  },
+  "occupancy": [
+    {
+      "scenario": "start_split_while_legacy_holds_ipv4",
+      "reload_ok": false,
+      "failed_label": "split-ipv4",
+      "failed_errno": 98,
+      "rolled_back_sockets": 0,
+      "proc_rows_after_failure": 1,
+      "v6_refused_after_rollback": true,
+      "consistent": true
+    },
+    {
+      "scenario": "reload_half_bound_rollback_keeps_old_gen",
+      "reload_ok": false,
+      "failed_label": "reload-v4",
+      "rolled_back_sockets": 1,
+      "proc_signatures": [
+        "ipv4:0100007F",
+        "ipv6:00000000000000000000000001000000"
+      ],
+      "pinned_reply": "PONG gen=1 handler=h-v6only family=ipv6 seq=pinned-through-failure",
+      "active_generation_after_failure": 1,
+      "consistent": true
+    }
+  ],
+  "answer": {
+    "dualstack_to_split_peak_listeners": 3,
+    "split_to_dualstack_peak_listeners": 3,
+    "dualstack_to_dualstack_peak_listeners": 2,
+    "split_to_split_peak_listeners": 4,
+    "explanation": "bind the complete new set while the old generation still holds its listeners; peak = old listener count + new count"
+  }
+}

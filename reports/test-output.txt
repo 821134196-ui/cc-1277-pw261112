@@ -1,0 +1,28 @@
+test_quick_experiment_passes_and_reports_coexistence (test_experiment_script.TestExperimentScript.test_quick_experiment_passes_and_reports_coexistence) ... ok
+test_serve_dualstack_serves_both_families (test_experiment_script.TestServeScript.test_serve_dualstack_serves_both_families) ... ok
+test_serve_split_serves_two_listeners (test_experiment_script.TestServeScript.test_serve_split_serves_two_listeners) ... ok
+test_dual_bind_appears_as_one_proc_row (test_listener_layer.TestBindSetAtomicity.test_dual_bind_appears_as_one_proc_row) ... ok
+test_dual_target_blocked_by_legacy_v4_wildcard (test_listener_layer.TestBindSetAtomicity.test_dual_target_blocked_by_legacy_v4_wildcard) ... ok
+test_partial_bind_v4_occupied_rolls_back_v6_sibling (test_listener_layer.TestBindSetAtomicity.test_partial_bind_v4_occupied_rolls_back_v6_sibling) ... ok
+test_partial_bind_v6_occupied_rolls_back_v4_sibling (test_listener_layer.TestBindSetAtomicity.test_partial_bind_v6_occupied_rolls_back_v4_sibling) ... ok
+test_split_bind_appears_as_two_proc_rows (test_listener_layer.TestBindSetAtomicity.test_split_bind_appears_as_two_proc_rows) ... ok
+test_invalid_port (test_listener_layer.TestConfigAndMatrix.test_invalid_port) ... ok
+test_resource_matrix_values (test_listener_layer.TestConfigAndMatrix.test_resource_matrix_values) ... ok
+test_spec_counts_and_options (test_listener_layer.TestConfigAndMatrix.test_spec_counts_and_options) ... ok
+test_many_v4_v6_clients_straddle_dual_to_split_to_dual (test_listener_layer.TestFleetAcrossSwitch.test_many_v4_v6_clients_straddle_dual_to_split_to_dual) ... ok
+test_failed_reload_with_half_bound_candidate_keeps_old_generation (test_listener_layer.TestPartialOccupancyDuringUpdate.test_failed_reload_with_half_bound_candidate_keeps_old_generation)
+Old managed gen is IPv6-only on ::1; a stale legacy v4 holder owns ... ok
+test_start_split_rejected_when_legacy_holds_ipv4_then_recovers (test_listener_layer.TestPartialOccupancyDuringUpdate.test_start_split_rejected_when_legacy_holds_ipv4_then_recovers) ... ok
+test_concurrent_v4_and_v6_clients (test_listener_layer.TestServerBothFamilies.test_concurrent_v4_and_v6_clients) ... ok
+test_dualstack_serves_real_v4_and_v6_clients (test_listener_layer.TestServerBothFamilies.test_dualstack_serves_real_v4_and_v6_clients) ... ok
+test_split_serves_two_independent_listeners (test_listener_layer.TestServerBothFamilies.test_split_serves_two_independent_listeners) ... ok
+test_stop_clears_ready_and_closes_listeners (test_listener_layer.TestShutdown.test_stop_clears_ready_and_closes_listeners) ... ok
+test_dual_to_dual_peak_2 (test_listener_layer.TestSwitchTransitions.test_dual_to_dual_peak_2) ... ok
+test_dual_to_split_peak_3 (test_listener_layer.TestSwitchTransitions.test_dual_to_split_peak_3) ... ok
+test_split_to_dual_peak_3 (test_listener_layer.TestSwitchTransitions.test_split_to_dual_peak_3) ... ok
+test_split_to_split_peak_4 (test_listener_layer.TestSwitchTransitions.test_split_to_split_peak_4) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 7.319s
+
+OK

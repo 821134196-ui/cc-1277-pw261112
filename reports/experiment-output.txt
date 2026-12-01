@@ -1,0 +1,27 @@
+一次配置切换期间需要并存的监听套接字数（旧代未关闭 + 新代全部绑定）:
+  old\new           dualstack(1)        split(2)
+  dualstack(1)                 2               3
+  split(2)                     3               4
+
+  典型 dualstack <-> split 切换峰值 = 1 + 2 = 3 个监听套接字;
+  split -> split 同端口重建峰值 = 2 + 2 = 4; dual -> dual = 1 + 1 = 2。
+[07:31:20] === Part 1+2: simultaneous IPv4/IPv6 fleet and chained switches ===
+[07:31:20] service up in dualstack mode on port 35443 (gen 1, handler fleet-h0)
+[07:31:20] fleet running: 12 long-lived clients (6 IPv4 + 6 IPv6), pinned to gen 1 / fleet-h0
+[07:31:20] RESULT switch old=dualstack new=split ok=True declared_peak=3 proc_peak=3 rows_after=2 window_probes=4 consistent=True
+[07:31:21] RESULT switch old=split new=dualstack ok=True declared_peak=3 proc_peak=3 rows_after=1 window_probes=4 consistent=True
+[07:31:21] RESULT switch old=dualstack new=split ok=True declared_peak=3 proc_peak=3 rows_after=2 window_probes=4 consistent=True
+[07:31:21] RESULT switch old=split new=split ok=True declared_peak=4 proc_peak=4 rows_after=2 window_probes=4 consistent=True
+[07:31:21] RESULT fleet clients=12 pings=480 affinity_mismatches=0 worker_errors=0
+[07:31:21] server snapshot: active_gen=5 mode=split peak_coexisting=4 accepted_total=28
+[07:31:21] === Part 3: partial port occupancy during update ===
+[07:31:21] legacy old-config listener occupies 127.0.0.1:57585 (no SO_REUSEPORT)
+[07:31:21] RESULT occupancy scenario=start_split_while_legacy_holds_ipv4 ok=False failed=split-ipv4 errno=98 rolled_back=0 proc_rows=1 v6_refused=True consistent=True
+[07:31:21] legacy occupant removed -> retry full split configuration
+[07:31:21] recovery connections: 'PONG gen=2 handler=occ-recovered family=ipv4 seq=recovery-v4' | 'PONG gen=2 handler=occ-recovered family=ipv6 seq=recovery-v6'
+[07:31:22] RESULT occupancy scenario=reload_half_bound_rollback_keeps_old_gen ok=False failed=reload-v4 rolled_back=1 sig=['ipv4:0100007F', 'ipv6:00000000000000000000000001000000'] active_gen=1 consistent=True
+[07:31:22] final recovery switch ok, peak=3, v4_tag_ok=True v6_tag_ok=True
+[07:31:22] JSON report written to /workspace/reports/experiment-results.json
+ANSWER dualstack<->split one switch needs 3 coexisting listener sockets (old 1 + new 2)
+ANSWER split->split needs 4; dualstack->dualstack needs 2
+EXPERIMENT_OK
